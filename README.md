@@ -5,6 +5,21 @@
 
 ---
 
+## Before vs. After (What Changed)
+
+| Area | Before (Starter Kit) | After (Our Submission) |
+| :--- | :--- | :--- |
+| **Worlds & Levels** | 1 world (`Meadow World`) with 2 levels (`1-1` *First Steps*, `1-2` *The Toolkit*) | **2 worlds** (`Signal Fields`, `Firewall Core`), **5 campaign stages** (`1-1` to `2-2`: *Cipher Spire*, *Firewall Breach*, *Root Access*), plus an **AI Bonus Vault** |
+| **Hero & Movement** | Base `Player` (run, variable jump, coyote time, jump buffer) with starter sprite | **`CipherRunner`** (`src/content/player.ts`) with **Double Jump**, zero-gravity **Cyber Dash** (`Shift` / `X` / `J`) + ghost afterimages, ability refill on stomps/shards/pads, and updated cyber-runner sprite (`drawHero`) |
+| **Enemies** | 1 patrol enemy (`enemy.walker` / `Walker`) | Added **`enemy.sentry`** (`SentryDrone`: hovers, telegraphs amber, lunges) and **`enemy.hopper`** (`PulseHopper`: charged stalker leaps) |
+| **Mechanics & Objects** | `coin`, `spike`, `spring`, `platform.moving`, `goal`, `npc.keeper` | Added **`shard`** (`DataShard`: +50 pts & ability refill), **`key.cipher`** & **`gate.locked`** (firewall puzzle gates), **`checkpoint`** (mid-level respawn + key persistence), **`pad.boost`** (launch pads), and custom NPCs (`npc.cipher`, `npc.byte`) |
+| **Themes & Visuals** | `meadow`, `cave`, `dusk` palettes | Added **`night`** and **`cyber`** themes (`src/config/theme.ts`) with starry skies & cyber horizon grids (`src/core/background.ts`) |
+| **Audio & Polish** | Silent starter; basic HUD (coins, score, lives) | Original procedural `.wav` SFX & chiptune loop (`public/audio/`) with persisted **`M` mute toggle** (`src/core/sfx.ts`), **Dash Ready bar**, **Cipher Key counter**, **speedrun timer**, and **floating score popups** |
+| **AI Integration (+15% Track)** | Unused `src/ai/client.ts` wrapper only | **`src/ai/decodifyAi.ts`**: **AI Bonus Vault (`G`)** validated via `validateLevel()` + retry, **adaptive NPC dialogue**, and deterministic offline fallback (`buildOfflineFallbackLevel`) |
+| **Tests & Reliability** | 4 unit test files (25 tests); broken syntax in `tests/e2e/smoke.spec.ts` | Fixed `tests/e2e/smoke.spec.ts`, added `tests/unit/decodifyExtensions.test.ts` (**29 unit tests passing**), and quiet offline Vite proxy (`vite.config.ts`) |
+
+---
+
 ## Quickstart
 
 **Prerequisites:** Node.js `22.12+` LTS (`node -v`)
